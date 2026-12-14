@@ -1,6 +1,6 @@
 # Contrôles de la démonstration
 
-Vérification locale du jeu de démonstration sous Python 3.13. La commande `python run.py` reproduit le calcul et les contrôles.
+Vérification locale du jeu de démonstration sous Python 3.13. La commande `python run.py` reproduit le calcul et les contrôles. La commande python pbip/verifier.py ajoute quatre tests du projet Power BI.
 
 ```text
 $ python run.py
