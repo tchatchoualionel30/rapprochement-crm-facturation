@@ -41,4 +41,4 @@ python pbip/construire.py
 python pbip/verifier.py
 ~~~
 
-Quatre tests complémentaires vérifient les partitions, les relations, les références des visuels et les résultats témoins. Les définitions PBIP et PBIR ont été contrôlées avec les schémas JSON Microsoft. L’ouverture du projet, l’évaluation de Power Query et DAX et le rendu des trois pages dans Desktop restent à confirmer. Les scripts du dossier [bi](bi/) restent disponibles pour une connexion manuelle aux CSV.
+Quatre tests complémentaires vérifient les partitions, les relations, les références des visuels et les résultats témoins. Les définitions PBIP et PBIR ont été contrôlées avec les schémas JSON Microsoft. Le projet a été ouvert et actualisé dans Power BI Desktop. À la première ouverture, choisir **Accueil → Actualiser** pour charger les données embarquées. Les trois pages présentent 132 k€ signés dans le mois, 115 k€ nets sur 125 k€ budgétés et 20 k€ à facturer, dont 8 k€ au-delà de trente jours. Le contrôle retrouve 62 clés rapprochées sur 64 et cinq alertes. Les scripts du dossier [bi](bi/) restent disponibles pour une connexion manuelle aux CSV.
