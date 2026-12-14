@@ -1,0 +1,19 @@
+Signé du mois = CALCULATE(SUM(Dossiers[signe]), Dossiers[du_mois] = 1)
+
+Brut = SUM(Dossiers[brut])
+
+Avoirs = SUM(Dossiers[avoir])
+
+Facturé net = [Brut] - [Avoirs]
+
+Budget HT = SUM(Agences[budget])
+
+Réalisation = DIVIDE([Facturé net], [Budget HT])
+
+Écart au budget = [Facturé net] - [Budget HT]
+
+À facturer = SUM(Dossiers[reste])
+
+Plus de 30 jours = CALCULATE([À facturer], Dossiers[age] > 30)
+
+Taux de rapprochement = DIVIDE(COUNTROWS(FILTER(Dossiers, Dossiers[signe] = Dossiers[commande])), CALCULATE(DISTINCTCOUNT(CRM[id_affaire]), CRM[statut] = "Signé"))

@@ -1,0 +1,6 @@
+﻿Source;ID;Motif;Action
+CRM;A001;Doublon exact;Conserver une occurrence
+CRM;X001;Agence inconnue;Obtenir une correspondance agence
+Facturation;F001-1-1;Doublon exact;Conserver une occurrence
+Facturation;X002;Commande inconnue;Retrouver le bon de commande
+Commandes;A018;Montant divergent;Contrôler l’écart de 100 €

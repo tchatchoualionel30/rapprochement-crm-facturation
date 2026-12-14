@@ -1,0 +1,516 @@
+{
+  "name": "Facturation",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "fr-FR",
+    "sourceQueryCulture": "fr-FR",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Agences",
+        "lineageTag": "371b4ff0-a1a4-50fd-acc5-d4e695f6c9c5",
+        "columns": [
+          {
+            "name": "code",
+            "dataType": "string",
+            "sourceColumn": "code",
+            "summarizeBy": "none",
+            "lineageTag": "983ca19b-b092-567a-870f-eb383ff5bb6b"
+          },
+          {
+            "name": "agence",
+            "dataType": "string",
+            "sourceColumn": "agence",
+            "summarizeBy": "none",
+            "lineageTag": "df76ce70-9e8a-5133-9add-edd41c293f7b"
+          },
+          {
+            "name": "budget",
+            "dataType": "int64",
+            "sourceColumn": "budget",
+            "summarizeBy": "none",
+            "lineageTag": "c6535874-37bf-5131-9b9a-9542a8ccdd31"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Agences",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Json.Document(Binary.Decompress(Binary.FromText(\"i65WSs5PSVWyUnIyVNJRSkxPzUsG8fzyi1KA/KTSlPTUEiDf1AAIlGp1EMqNkJW7FpcgqzbBUG2MrDq4FMVsY1N01SbIqv1LU1FNB6qNBQA=\", BinaryEncoding.Base64), Compression.Deflate)),",
+                "  Lignes = Table.FromRecords(Source),",
+                "  Types = Table.TransformColumnTypes(Lignes, {{\"code\", type text}, {\"agence\", type text}, {\"budget\", Int64.Type}}, \"en-US\")",
+                "in",
+                "  Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Budget HT",
+            "expression": "SUM(Agences[budget])",
+            "formatString": "#,0 \"€\"",
+            "lineageTag": "6716ee34-29f5-5091-aa83-a3e0b0ed3e31"
+          }
+        ]
+      },
+      {
+        "name": "Dossiers",
+        "lineageTag": "28b53688-5940-5547-91a3-aafe56f867a2",
+        "columns": [
+          {
+            "name": "id",
+            "dataType": "string",
+            "sourceColumn": "id",
+            "summarizeBy": "none",
+            "lineageTag": "ea228d1e-74d2-55d6-9a53-eeded737033a"
+          },
+          {
+            "name": "agence",
+            "dataType": "string",
+            "sourceColumn": "agence",
+            "summarizeBy": "none",
+            "lineageTag": "3fc665a3-9ca0-5c69-86f3-f30694db016e"
+          },
+          {
+            "name": "signature",
+            "dataType": "string",
+            "sourceColumn": "signature",
+            "summarizeBy": "none",
+            "lineageTag": "084fe027-00e2-5189-aa0e-ae379f44ec28"
+          },
+          {
+            "name": "signe",
+            "dataType": "int64",
+            "sourceColumn": "signe",
+            "summarizeBy": "none",
+            "lineageTag": "da08b0bf-3e32-51c7-b779-f73964dbe743"
+          },
+          {
+            "name": "nb_cmd",
+            "dataType": "int64",
+            "sourceColumn": "nb_cmd",
+            "summarizeBy": "none",
+            "lineageTag": "e6703adb-08f9-5768-b14b-ff36f99c6a00"
+          },
+          {
+            "name": "commande",
+            "dataType": "int64",
+            "sourceColumn": "commande",
+            "summarizeBy": "none",
+            "lineageTag": "ed6e182a-16aa-56ac-982c-bc425d1200c4"
+          },
+          {
+            "name": "brut_cumul",
+            "dataType": "int64",
+            "sourceColumn": "brut_cumul",
+            "summarizeBy": "none",
+            "lineageTag": "1ba0cf28-84c5-5bed-a64c-fc158210e402"
+          },
+          {
+            "name": "brut",
+            "dataType": "int64",
+            "sourceColumn": "brut",
+            "summarizeBy": "none",
+            "lineageTag": "27e2ff44-ffb9-57bf-9983-53b4de10c29f"
+          },
+          {
+            "name": "avoir",
+            "dataType": "int64",
+            "sourceColumn": "avoir",
+            "summarizeBy": "none",
+            "lineageTag": "88c8fc41-4c73-508b-8366-20ff1889ece8"
+          },
+          {
+            "name": "net",
+            "dataType": "int64",
+            "sourceColumn": "net",
+            "summarizeBy": "none",
+            "lineageTag": "979a08ad-aef6-5469-9655-3de291bf1d96"
+          },
+          {
+            "name": "reste",
+            "dataType": "int64",
+            "sourceColumn": "reste",
+            "summarizeBy": "none",
+            "lineageTag": "bdf7abe3-3b9a-5b68-ba4e-33c6fadb42f9"
+          },
+          {
+            "name": "age",
+            "dataType": "int64",
+            "sourceColumn": "age",
+            "summarizeBy": "none",
+            "lineageTag": "daa5aac3-3dcc-515a-a5e8-7aa31a4ca694"
+          },
+          {
+            "name": "du_mois",
+            "dataType": "int64",
+            "sourceColumn": "du_mois",
+            "summarizeBy": "none",
+            "lineageTag": "b13808ba-fb19-534b-a6b4-91e58eb93729"
+          },
+          {
+            "name": "tranche",
+            "dataType": "string",
+            "sourceColumn": "tranche",
+            "summarizeBy": "none",
+            "lineageTag": "f40b3fce-c4db-5b1d-99d3-2569c5276eac"
+          },
+          {
+            "name": "statut",
+            "dataType": "string",
+            "sourceColumn": "statut",
+            "summarizeBy": "none",
+            "lineageTag": "01bba24a-8815-59d7-a2a2-0886e6cfab85"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dossiers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Json.Document(Binary.Decompress(Binary.FromText(\"xZrPbuM2EIdfJfB5A+g35FBSbz30WhTYY1EEXtvdpohtwH96KQr0UXrtc+TFam+dhuOSg9lkaN0s0RD8gab08bN//H32uJx9M/u2S5h9mM0/rzaL1en4++1ueTreP37ezA/H3fkUdZTu0d2DLgPnk0PXdafDzaeHxfp8nfNFFtv1er5ZZsOfdsfDw+K4Pj6dzr2cuLyc/7Z93F1eb1YvZ3er/SG7wOlznQ7ieHq5PD6st4/7y/sOu/lm8ct58Ien4/5uuboL3d2v2+Nuf/6Qh9NnP1/x+c+7n+eLM8du9seHV2TKkb/bH4rEuO/GjLjXifv3Evc5MUEQQxAj3T3/9VW8Ief9eFxWeIkzXtZ5+b28nPOygtudacFm2s72hT5NLzJcusIliUsF3Ozc69H/oS8DL9zZJI9vmuSP26fl89+CmKzE+RImqBN8GZbEEMSoEaNGPHgRBytxyIlJJ6YCMQliqhFTjbj3Io5W4pgTB504FIiDIA414lAjTl7EbCXOb1sU9XUcC8RREMcacawRsxdxshKnnJj1OeYCMQtirhFzjTh6EfdW4j4nTjpxKhAnQZxqxKlGHLyIByvxkBP3OnFfIO4FcV8j7mvE5EU8Wolz3aJBX8dDgXgQxEONeKgRw4kYnZH4yxv/Ix71OR4LxKMgHgXxi9F8gR5rzJ0Xs9W6AGWW0X6W4WVdsFqX2DhNsJLhZV2wWheCcrem9ndreFkXrNaFOO0TGV7WBat1QbMutLcuvGnPWAC2ShfStGKN6ARsdS70yt6J2u+dEJyArcqF4Su2x+S/PQY5AVuNC6NSQNC+gAA+wGQVLsqFC7pwoSBcEMKFsQKMmm6hcwKGsWDmsgVmbQlfhiXv67nXowLvvwMNExdZk23uWkisTnAqACcBnGrAiRsXLgpG4Fy10OvAfQG4F8B9DbjnxoGLohE4Ny0MOvBQAB4E8FADHrhx3yI2ArO4Z+lreCwAjwJ4rAGP3DhvUTICC9HqWH8qceGpxOKpxLWnEjeuW9QbgYVoQQdGARgCGDVgcOO4RYMRWIgW6cBUACYBTDVg4sZti8Y3/JJIQV3Dl+GrvYMADjXgwI3TVuhswLJsRX2GYwE4CuDI1bIVuXHZCkbXkmEr6MgN5tgtbAWja8mudftV7Na1gtG1ZNaCvoob3KfdslYwupasWrd/ErtVrWB0LWiuhfau5RW1glG1RNOaQKa9mlYwmpZIWte7JWq/W/JKWsEoWqJoTbAd9ipawehZImhd9w607x1eQSsaNUv2LF2zUNAsCM1CrPHWJMurZ0XY/qEmexbp67egHBDKgZpygFr3rEhGYNGzdKlEQSohpBI1qURo3bOi8T+Ismfd/hvt1rNiNALHaW9Zbj0rshGYlWcS3SDRevWsmIzAaeJE69WzYm8E7idOtF49Kw5G4GHabYNbz4qjEXhUNoZ0g0Tr1bO4swHLnuWcaJH3LKB10GKjbMmgNcHu30u22ChbImhNsfv3ki02ypYIWtc3arrB9t9LttgoWyJoTfAodgtabJQt8MQBwClosdG1ZNCaIAA4BS02qpYMWlFfwS0CgFPQYqNpyaB1+/2wV9Bio2jJoKX/xtIieHgFrWT0LBm0dM9CwbMgPAu1n1iqkvW+oPXTPw==\", BinaryEncoding.Base64), Compression.Deflate)),",
+                "  Lignes = Table.FromRecords(Source),",
+                "  Types = Table.TransformColumnTypes(Lignes, {{\"id\", type text}, {\"agence\", type text}, {\"signature\", type text}, {\"signe\", Int64.Type}, {\"nb_cmd\", Int64.Type}, {\"commande\", Int64.Type}, {\"brut_cumul\", Int64.Type}, {\"brut\", Int64.Type}, {\"avoir\", Int64.Type}, {\"net\", Int64.Type}, {\"reste\", Int64.Type}, {\"age\", Int64.Type}, {\"du_mois\", Int64.Type}, {\"tranche\", type text}, {\"statut\", type text}}, \"en-US\")",
+                "in",
+                "  Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Signé du mois",
+            "expression": "CALCULATE(SUM(Dossiers[signe]), Dossiers[du_mois]=1)",
+            "formatString": "#,0 \"€\"",
+            "lineageTag": "ad211eb8-c0a1-513e-bfdc-47d1f07ef7a7"
+          },
+          {
+            "name": "Factures brutes",
+            "expression": "SUM(Dossiers[brut])",
+            "formatString": "#,0 \"€\"",
+            "lineageTag": "28574486-118d-5aa4-9055-31f02318dd4d"
+          },
+          {
+            "name": "Avoirs",
+            "expression": "SUM(Dossiers[avoir])",
+            "formatString": "#,0 \"€\"",
+            "lineageTag": "eaf2e5a6-6b42-561b-a8fc-23ff14dd4f65"
+          },
+          {
+            "name": "Facturé net",
+            "expression": "[Factures brutes]-[Avoirs]",
+            "formatString": "#,0 \"€\"",
+            "lineageTag": "b37888f4-77d0-568f-8c0f-ff9e5cc07a9a"
+          },
+          {
+            "name": "Réalisation",
+            "expression": "DIVIDE([Facturé net],[Budget HT])",
+            "formatString": "0.0%",
+            "lineageTag": "0122de2b-b94f-5651-be50-e05ab1c87ce0"
+          },
+          {
+            "name": "Écart au budget",
+            "expression": "[Facturé net]-[Budget HT]",
+            "formatString": "#,0 \"€\"",
+            "lineageTag": "f92050b7-d1ef-551b-ae7b-8c6c481b5dba"
+          },
+          {
+            "name": "À facturer",
+            "expression": "SUM(Dossiers[reste])",
+            "formatString": "#,0 \"€\"",
+            "lineageTag": "d6d1360b-a9b7-5454-85a8-2c364aadeab5"
+          },
+          {
+            "name": "Plus de 30 jours",
+            "expression": "CALCULATE([À facturer],Dossiers[age]>30)",
+            "formatString": "#,0 \"€\"",
+            "lineageTag": "2cfac950-0c97-50fd-bf80-1aee9ae4a4a0"
+          },
+          {
+            "name": "Affaires ouvertes",
+            "expression": "COUNTROWS(FILTER(Dossiers,Dossiers[reste]>0))",
+            "formatString": "#,0",
+            "lineageTag": "6a1e475b-2392-53ad-b98a-86a27d0e3e5d"
+          },
+          {
+            "name": "Âge maximum",
+            "expression": "MAXX(FILTER(Dossiers,Dossiers[reste]>0),Dossiers[age])",
+            "formatString": "#,0",
+            "lineageTag": "331db686-54f1-5d1a-b75a-58ebda09980b"
+          },
+          {
+            "name": "Clés rapprochées",
+            "expression": "COUNTROWS(FILTER(Dossiers,Dossiers[signe]=Dossiers[commande]))",
+            "formatString": "#,0",
+            "lineageTag": "84cdddea-133f-586d-b38f-fcb8a229b13f"
+          },
+          {
+            "name": "Taux de rapprochement",
+            "expression": "DIVIDE([Clés rapprochées],[Clés signées])",
+            "formatString": "0.0%",
+            "lineageTag": "afd40575-f868-5c41-b44d-50aac5e36f6b"
+          }
+        ]
+      },
+      {
+        "name": "CRM",
+        "lineageTag": "a96b7458-af69-5269-a968-97c374ed17a8",
+        "columns": [
+          {
+            "name": "id_affaire",
+            "dataType": "string",
+            "sourceColumn": "id_affaire",
+            "summarizeBy": "none",
+            "lineageTag": "cbf4142a-86a4-51e7-9ca1-23f0aa3d5ce8"
+          },
+          {
+            "name": "agence",
+            "dataType": "string",
+            "sourceColumn": "agence",
+            "summarizeBy": "none",
+            "lineageTag": "25450e75-c01c-5732-8c2c-9a0f71e289a1"
+          },
+          {
+            "name": "statut",
+            "dataType": "string",
+            "sourceColumn": "statut",
+            "summarizeBy": "none",
+            "lineageTag": "edbf00f9-40db-5c82-8858-e032e71bc60d"
+          },
+          {
+            "name": "montant_ht",
+            "dataType": "int64",
+            "sourceColumn": "montant_ht",
+            "summarizeBy": "none",
+            "lineageTag": "53801abb-5f09-5d83-a64e-cd22c9cb9914"
+          },
+          {
+            "name": "date_signature",
+            "dataType": "string",
+            "sourceColumn": "date_signature",
+            "summarizeBy": "none",
+            "lineageTag": "1599f34d-cca3-51be-848a-3ae81878c296"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CRM",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Json.Document(Binary.Decompress(Binary.FromText(\"vZlNbtswEEavEnidAJwhhz/dBakRdJMUdQsUKApDiJXUi8qBJa+KHqBH6TlyscrtxnJGpDgQu7Tj6OHjUB8fpC8/FtvNunp8rLb7evFmca0ULC4X1VPdPBw/391/eNt/bruqO3T953b71Lz87r/5vmu6qunW347folKq/25TdfX6+Iv+x3+vhgrtFcBVf82fl69JeEq6aHb7zcUp6/b69u7l1/IVDBIwZGE6FmsMhQmUZlEmnmtkDXWCZVgWSWKZBIpYlJWNixIwy8KcYBfaBMmxJC+L5RIwz8KCZFw+gQocCpRoF4Y4q78qx4ICsYAtDcAi4wK2NEDPvwuB7QwwRW4uYEsDSpQGsKUBtkQXAtsZ4ApUPLClAb7I0QVsaUCY/0QGtjNQiWJBojSQLQ0clMZy9TGdCogEnoHDyqjbblIoSwLNQB0JNUZyJLAMNNFUIwvoSSAZSIJQgQSOgVYyKlQkUAx02fsPgQSGgV4UCkkgGBjyR4WaBH6hlWD/oSGBXmiYPxRvFxpLjIqXC61n33+8W2hT4qbi1UIXqAreLLQt0H+8WGg3f6nzXqF9iaOK1wodZj9/easwShQqURW8VJhBVaw+TVAlQIlUmGFTtIdppqQlUmF0JJRw+XipMCaaSmhlbFMYEoSyEqkwVjQqJ5EK4/L3n5dIhfGiUEEiFSbkjyrpZGxVkBLsv+SpyDYFwfyheKkgLDEqXipIz77/eKkgU+Km4qWCClQFLxVkC/QfLxXk5i91XirIlziqeKmgMPv5y0uFVaJQIJEKO3y8udtvTlGrd0fUOclHH8CokdvXDqpi2XZpkFOSp8N22BOHCYkoAULmjnr/739G1+55v2uf64funDXy/I8FQCTJ2PXHHmaygNhMxgBAGQAtWSLKiWBEBJdBGFT0/aGetkw2g2AlGUIGwAnmnLWRfPE5B0GEHMDwpdLkMees0vBd0mTE9M36/15xfz4j3dRN1/8hybI6fnbo/pT6+gc=\", BinaryEncoding.Base64), Compression.Deflate)),",
+                "  Lignes = Table.FromRecords(Source),",
+                "  Types = Table.TransformColumnTypes(Lignes, {{\"id_affaire\", type text}, {\"agence\", type text}, {\"statut\", type text}, {\"montant_ht\", Int64.Type}, {\"date_signature\", type text}}, \"en-US\"),",
+                "  Normalise = Table.TransformColumns(Types, {",
+                "    {\"agence\", each Text.Proper(Text.Trim(_), \"fr-FR\"), type text},",
+                "    {\"statut\", each if List.Contains({\"SIGNÉ\",\"GAGNÉE\"}, Text.Upper(Text.Trim(_),\"fr-FR\")) then \"Signé\" else Text.Proper(Text.Trim(_)),type text}",
+                "  })",
+                "in",
+                "  Normalise"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Clés signées",
+            "expression": "CALCULATE(DISTINCTCOUNT(CRM[id_affaire]),CRM[statut]=\"Signé\")",
+            "formatString": "#,0",
+            "lineageTag": "cb87579c-7777-5bee-ab01-987dcd9b946c"
+          }
+        ]
+      },
+      {
+        "name": "Controles",
+        "lineageTag": "ccb5af4f-d2ff-58d6-bdc0-14d7fc1a3459",
+        "columns": [
+          {
+            "name": "Source",
+            "dataType": "string",
+            "sourceColumn": "Source",
+            "summarizeBy": "none",
+            "lineageTag": "033c4cf6-80c0-54d4-b15b-04d26b5bf040"
+          },
+          {
+            "name": "ID",
+            "dataType": "string",
+            "sourceColumn": "ID",
+            "summarizeBy": "none",
+            "lineageTag": "10d6a717-869e-5876-9a32-e1d986354ad1"
+          },
+          {
+            "name": "Motif",
+            "dataType": "string",
+            "sourceColumn": "Motif",
+            "summarizeBy": "none",
+            "lineageTag": "8078c537-4a4f-5840-9806-b1fc17a1c24e"
+          },
+          {
+            "name": "Action",
+            "dataType": "string",
+            "sourceColumn": "Action",
+            "summarizeBy": "none",
+            "lineageTag": "323c1635-fb48-51e1-9f3b-6ee8c0254266"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Controles",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Json.Document(Binary.Decompress(Binary.FromText(\"rZHBagJBDIZfZZizhd2exNuiCD0sgr0IxcPsbJSBNZFsphSKIH2LPkKhR9/AN/FJzKjQrd1jmUsmJP+XP3l5t88U2YMd2fG8tAP7NNGwyLJc45IkrPQ7oVg1hAbenBfNF14CYWohbIFfgU1EMOR9ZAZUtd2gX3jxW7hYp2oT0BNihK70rBLAcBX2pLLtlrB2qdyt/zKmOllkd2m+sabKetD3f0Z6IGrosQMY02bjsO63NAdhignSgKl0jDpZuzbcbeyWbX8Okg87mJJQHIqpg6rpNu69CB8PTeKc9p/HL+9YEivPMnP6+La75Rk=\", BinaryEncoding.Base64), Compression.Deflate)),",
+                "  Lignes = Table.FromRecords(Source),",
+                "  Types = Table.TransformColumnTypes(Lignes, {{\"Source\", type text}, {\"ID\", type text}, {\"Motif\", type text}, {\"Action\", type text}}, \"en-US\")",
+                "in",
+                "  Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Anomalies",
+            "expression": "COUNTROWS(Controles)",
+            "formatString": "#,0",
+            "lineageTag": "b7aadf2e-36f8-5f1e-822b-ae12414c117c"
+          }
+        ]
+      },
+      {
+        "name": "Relances",
+        "lineageTag": "efba24ba-4434-5f78-9912-f2809f772ea1",
+        "columns": [
+          {
+            "name": "Affaire",
+            "dataType": "string",
+            "sourceColumn": "Affaire",
+            "summarizeBy": "none",
+            "lineageTag": "79bf3a3e-3842-5767-8dbe-6861c5253c2f"
+          },
+          {
+            "name": "Agence",
+            "dataType": "string",
+            "sourceColumn": "Agence",
+            "summarizeBy": "none",
+            "lineageTag": "7c6c5309-198e-5ed6-8884-be4eecbba416"
+          },
+          {
+            "name": "Âge (jours)",
+            "dataType": "int64",
+            "sourceColumn": "Âge (jours)",
+            "summarizeBy": "none",
+            "lineageTag": "eaa483f3-fc69-5a3f-a967-e291713427b5"
+          },
+          {
+            "name": "Montant HT",
+            "dataType": "int64",
+            "sourceColumn": "Montant HT",
+            "summarizeBy": "none",
+            "lineageTag": "23499cb2-eb47-5c28-ba69-ffacd8e932da"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Relances",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "  Source = Json.Document(Binary.Decompress(Binary.FromText(\"i65WckxLS8wsSlWyUnI0MDNU0lFyTE/NSwbx/fKLUoD8w03pqQoaWfmlRcWaQFETS6CYb35eSWJeiYJHCFDEwsDAQKlWB80oI2SjXItLME0yMkQ3yRyrScbIJgWXYnGTKbpBpmCDYgE=\", BinaryEncoding.Base64), Compression.Deflate)),",
+                "  Lignes = Table.FromRecords(Source),",
+                "  Types = Table.TransformColumnTypes(Lignes, {{\"Affaire\", type text}, {\"Agence\", type text}, {\"Âge (jours)\", Int64.Type}, {\"Montant HT\", Int64.Type}}, \"en-US\")",
+                "in",
+                "  Types"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Montant en attente",
+            "expression": "SUM(Relances[Montant HT])",
+            "formatString": "#,0 \"€\"",
+            "lineageTag": "fcd1b0f9-7a80-5dc3-baf3-f8ce025f8176"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "56ef9637-91a5-51c0-b86d-264c76d92129",
+        "fromTable": "Dossiers",
+        "fromColumn": "agence",
+        "toTable": "Agences",
+        "toColumn": "agence"
+      },
+      {
+        "name": "3262f504-63ca-5c1d-9d71-4a7913b93a6e",
+        "fromTable": "CRM",
+        "fromColumn": "agence",
+        "toTable": "Agences",
+        "toColumn": "agence"
+      },
+      {
+        "name": "9d1f0884-bf00-5cb2-a08b-10c9cdbd51b6",
+        "fromTable": "Relances",
+        "fromColumn": "Agence",
+        "toTable": "Agences",
+        "toColumn": "agence"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Agences\", \"Dossiers\", \"CRM\", \"Controles\", \"Relances\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

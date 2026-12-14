@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Du contrat à la facture</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f7;color:#102e3b;font:15px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main,header>div{max-width:1280px;width:92%;margin:auto}header{background:#102e3b;color:white;padding:28px 0 0}header small{color:#93e5d5;letter-spacing:2px;font-weight:650}h1{font-size:clamp(28px,4vw,40px);margin:7px 0 22px;letter-spacing:-1.3px}.flex,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{justify-content:start;gap:29px}button,select{cursor:pointer;font:inherit;color:inherit;background:#fff;border:1px solid #caD4da;border-radius:7px;padding:8px 14px}nav button{background:none;color:#b1c1cd;border:0;border-bottom:4px solid transparent;border-radius:0;font-weight:550;padding:9px 0 13px}nav button.active{border-bottom-color:#72e8c1;color:white}
+main{padding:24px 0 40px}.kpis,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px auto}.grid{grid-template-columns:1.55fr 1fr}.box,article{background:white;border:1px solid #dde4e8;border-radius:12px;padding:20px;min-width:0}.kpis b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.15;letter-spacing:-1px;margin:8px 0}.kpis small,footer,p{color:#476171}.kpis article:first-child {background:#0b7069;color:white;border:0}.kpis article:first-child small{color:#d8fff3}h2{font-size:20px;margin:0 0 14px;letter-spacing:-.4px}.line{display:grid;align-items:center;grid-template-columns:70px 1fr 85px;gap:15px;margin-top:18px}.track{background:#dbe5e8;height:14px;border-radius:3px;overflow:hidden}.track div{height:100%;background:#14877D}.line b{text-align:right}.summary{color:#08433f;background:#d9f3ea;border-left:5px solid #0b8174;padding:15px 20px;margin:16px 0;border-radius:6px}.wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:right;border-bottom:1px solid #e6eaed;padding:12px 14px}th{font-size:13px;font-weight:650;background:#eff4f5}tr:hover td{background:#f2f7f9}td:first-child,th:first-child,.left td,.left th{text-align:left}strong{font-weight:650}.sub{color:#a63f13}footer{margin-top:19px;font-size:13px}.link{color:#08685f;font-weight:650;padding:3px 8px}article p{margin:7px 0}#zone{margin-left:7px}.export{background:#102e3b;color:white}.box+.box{margin-top:16px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.box,article{padding:14px}nav{gap:16px}}@media(max-width:510px){.kpis{gap:7px}.kpis b{font-size:22px}nav{gap:12px;font-size:13px}}
+</style></head>
+<body><header><div>
+<div class="flex"><small>ADMINISTRATION DES VENTES</small><span>Novembre 2026 &nbsp; / &nbsp; Simulation</span></div>
+<h1>Du contrat à la facture</h1>
+<nav><button>Chiffre et budget</button><button>Relances ADV</button><button>Contrôles du lot</button></nav>
+</div></header>
+<main><div class="flex"><label id="zoneLabel">Agence <select id="zone"><option>Toutes</option></select></label>
+<span id="perimetre"></span><button class="export" id="download">Exporter le tableau</button></div>
+<div id="vue" aria-live="polite"></div>
+<footer>Arrêté au 30 novembre 2026. Montants HT en euros, sans données clients. Chaque avoir réduit le net du mois. La réouverture d’une créance requiert un contrôle distinct.</footer></main>
+<script>
+const data=__RESULTATS__;
+const $=id=>document.getElementById(id), euro=n=>n.toLocaleString('fr-FR')+' €', taux=(n,d)=>d?(100*n/d).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %':'N/D';
+const nav=[...document.querySelectorAll('nav button')],zone=$('zone');
+data.agences.forEach(a=>zone.add(new Option(a.agence)));
+let page=0, exportRows=[];
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const kpi=(titre,note,sous)=>'<article>'+titre+'<b>'+note+'</b><small>'+sous+'</small></article>';
+function table(labels,rows,left=false){
+exportRows=[labels,...rows];return '<div class="wrap"><table class="'+(left?'left':'')+'"><thead><tr>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+safe(typeof v==='number'?v.toLocaleString('fr-FR'):v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(rows.length?'':'<p>Aucun dossier dans cette sélection.</p>')}
+function render(){
+nav.forEach((v,i)=>v.classList.toggle('active',i===page));
+const f=x=>zone.value==='Toutes'||zone.value===x.agence, a=data.agences.filter(f),d=data.dossiers.filter(f),sum=k=>a.reduce((s,x)=>s+x[k],0);
+const reste=sum('reste'),net=sum('net'),budget=sum('budget'),prios=d.filter(x=>x.reste>0).sort((a,b)=>b.age-a.age),age=n=>prios.filter(n).reduce((s,d)=>s+d.reste,0);
+$('zoneLabel').hidden=page===2;
+$('perimetre').textContent=page===2?'Tous les fichiers, y compris les lignes sans agence':d.length+' affaires signées à date';
+let html='';
+if(page===0){
+html='<div class="kpis">'+kpi('Facturé net',euro(net),taux(net,budget)+' du budget')+kpi('Budget du mois',euro(budget),euro(net-budget)+' d’écart')+kpi('Signé en novembre',euro(sum('signe_mois')),'Nouvelles signatures')+kpi('En attente de facture',euro(reste),euro(sum('ancien'))+' au-delà de 30 jours')+'</div>';
+html+='<div class="grid"><article><h2>Réalisation par agence</h2>'+a.map(x=>'<div class="line"><span>'+x.agence+'</span><div class="track"><div style="width:'+(x.budget?Math.min(x.net/x.budget*100,100):0)+'%"></div></div><b>'+taux(x.net,x.budget)+'</b></div>').join('')+'</article><article><h2>Du brut au net</h2><p>Factures du mois &nbsp; <strong>'+euro(sum('brut'))+'</strong></p><p>Avoirs à déduire &nbsp; <strong class="sub">'+euro(sum('avoir'))+'</strong></p><p>Le signé dépend de la date du contrat. Le net dépend de la date des pièces comptables.</p><button class="link" onclick="go(1)">Voir les relances →</button></article></div>';
+html+='<section class="box"><h2>Détail des montants HT</h2>'+table(['Agence','Signé du mois','Brut','Avoirs','Net','Budget','Réalisation','À facturer'],a.map(x=>[x.agence,x.signe_mois,x.brut,x.avoir,x.net,x.budget,taux(x.net,x.budget),x.reste]))+'</section>';
+}else if(page===1){
+html='<div class="kpis">'+kpi('À facturer',euro(reste),prios.length+' affaires')+kpi('Plus de 30 jours',euro(sum('ancien')),'Priorité haute')+kpi('De 16 à 30 jours',euro(age(x=>x.age>15&&x.age<=30)),'À suivre')+kpi('Jusqu’à 15 jours',euro(age(x=>x.age<=15)),'Cycle courant')+'</div>';
+if(prios.length)html+='<div class="summary">Examiner en premier <b>'+prios[0].id+'</b> avec l’agence '+prios[0].agence+'. Vérifier la réception des justificatifs avant de facturer.</div>';
+html+='<section class="box"><h2>Affaires signées encore à facturer</h2>'+table(['Affaire','Agence','Signature','Âge (j)','Montant (€)','Action'],prios.map(x=>[x.id,x.agence,x.signature,x.age,x.reste,x.age>30?'Relance prioritaire':x.age>15?'Vérifier la livraison':'Suivre l’échéance']))+'</section><p>Les montants antérieurs à novembre restent dans la file tant que la première facturation est incomplète. Les avoirs sont traités à part.</p>';
+}else{
+html='<div class="kpis">'+kpi('Rapprochement',taux(data.rapproches,data.eligibles),data.rapproches+' sur '+data.eligibles+' clés éligibles')+kpi('Contrôles',data.controles.length,'Sur toutes les sources')+kpi('Doublons',data.controles.filter(x=>x[2]==='Doublon exact').length,'Occurrences en trop')+kpi('Sans correspondance',data.controles.filter(x=>/inconnue/.test(x[2])).length,'En quarantaine')+'</div><section class="box"><h2>Journal de rapprochement</h2>'+table(['Source','Identifiant','Constat','Action attendue'],data.controles,true)+'</section><p>Une divergence de commande fait l’objet d’une revue. Les montants comptables des pièces correctement reliées restent dans le net.</p>';
+}
+$('vue').innerHTML=html;
+}
+function go(i){page=i;render()}
+nav.forEach((v,i)=>v.onclick=()=>go(i));zone.onchange=render;
+$('download').onclick=()=>{
+ const csv=exportRows.map(r=>r.map(c=>'"'+String(c).replaceAll('"','""')+'"').join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download=['indicateurs','relances','controles'][page]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+render();
+</script></body></html>

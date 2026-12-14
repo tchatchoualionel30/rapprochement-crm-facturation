@@ -1,0 +1,206 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "995c85f1060a8719e680",
+  "position": {
+    "x": 24,
+    "y": 560,
+    "width": 1312,
+    "height": 220,
+    "z": 10000,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Détail en euros HT'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#134857'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agences"
+                    }
+                  },
+                  "Property": "agence"
+                }
+              },
+              "queryRef": "Agences.agence",
+              "nativeQueryRef": "agence"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dossiers"
+                    }
+                  },
+                  "Property": "Signé du mois"
+                }
+              },
+              "queryRef": "Dossiers.Signé du mois",
+              "nativeQueryRef": "Signé du mois"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dossiers"
+                    }
+                  },
+                  "Property": "Factures brutes"
+                }
+              },
+              "queryRef": "Dossiers.Factures brutes",
+              "nativeQueryRef": "Factures brutes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dossiers"
+                    }
+                  },
+                  "Property": "Avoirs"
+                }
+              },
+              "queryRef": "Dossiers.Avoirs",
+              "nativeQueryRef": "Avoirs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dossiers"
+                    }
+                  },
+                  "Property": "Facturé net"
+                }
+              },
+              "queryRef": "Dossiers.Facturé net",
+              "nativeQueryRef": "Facturé net"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Agences"
+                    }
+                  },
+                  "Property": "Budget HT"
+                }
+              },
+              "queryRef": "Agences.Budget HT",
+              "nativeQueryRef": "Budget HT"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dossiers"
+                    }
+                  },
+                  "Property": "Réalisation"
+                }
+              },
+              "queryRef": "Dossiers.Réalisation",
+              "nativeQueryRef": "Réalisation"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dossiers"
+                    }
+                  },
+                  "Property": "Écart au budget"
+                }
+              },
+              "queryRef": "Dossiers.Écart au budget",
+              "nativeQueryRef": "Écart au budget"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
